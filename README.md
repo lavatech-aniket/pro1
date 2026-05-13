@@ -1,16 +1,61 @@
-# 🚀 End-to-End DevOps Project – Student Data Analytics Application
+# 🚀 CI/CD Jenkins Automation Project using Terraform & Ansible
 
-A complete DevOps implementation of a Python-based Data Science application using Docker, Jenkins, Terraform, Ansible, AWS EC2, and Streamlit.
+This project demonstrates complete automation of Jenkins CI/CD setup on AWS using:
+
+- ☁️ Terraform for Infrastructure Provisioning
+- 🔧 Ansible Collections & Roles for Configuration Management
+- ⚙️ Jenkins for CI/CD Automation
+
+The project follows Infrastructure as Code (IaC) and Configuration Management best practices.
 
 ---
 
 # 📌 Project Overview
 
-This project demonstrates a complete DevOps workflow for deploying a Python Data Science application on AWS infrastructure.
+This project automates the complete Jenkins server setup from scratch.
 
-The application analyzes student data and displays insights using an interactive Streamlit dashboard.
+## Workflow
 
-The project follows Infrastructure as Code (IaC), Configuration Management, Containerization, and CI/CD best practices.
+1. Terraform launches AWS EC2 instance
+2. Ansible connects to the server
+3. Ansible roles configure Jenkins environment
+4. Required Jenkins dependencies are installed
+5. Jenkins becomes ready for CI/CD pipelines
+
+---
+
+# 🏗️ Architecture Diagram
+
+```text
+                    ┌────────────────────┐
+                    │     Terraform      │
+                    │────────────────────│
+                    │ Launch AWS EC2     │
+                    └─────────┬──────────┘
+                              │
+                              ▼
+                 ┌────────────────────────┐
+                 │        Ansible         │
+                 │────────────────────────│
+                 │ Uses Collections       │
+                 │ Uses Roles             │
+                 │ Automates Setup        │
+                 └─────────┬──────────────┘
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+┌──────────────┐  ┌────────────────┐  ┌────────────────┐
+│ Install Java │  │ Configure SSH  │  │ Install Jenkins│
+└──────┬───────┘  └────────┬───────┘  └────────┬───────┘
+       │                   │                   │
+       └───────────────────┼───────────────────┘
+                           ▼
+                 ┌────────────────────┐
+                 │   Jenkins Server   │
+                 │     Ready for      │
+                 │    CI/CD Pipelines │
+                 └────────────────────┘
+```
 
 ---
 
@@ -18,134 +63,51 @@ The project follows Infrastructure as Code (IaC), Configuration Management, Cont
 
 | Technology | Purpose |
 |------------|----------|
-| Python | Data Science Application |
-| Pandas | Data Analysis |
-| NumPy | Numerical Computation |
-| Streamlit | Dashboard UI |
-| Docker | Containerization |
-| Jenkins | CI/CD Automation |
-| Jenkins Blue Ocean | Pipeline Visualization |
 | Terraform | Infrastructure Provisioning |
+| AWS EC2 | Cloud Server |
 | Ansible | Configuration Management |
-| AWS EC2 | Cloud Hosting |
-| Git & GitHub | Version Control |
+| Ansible Roles | Modular Automation |
+| Ansible Collections | Reusable Modules |
+| Jenkins | CI/CD Automation |
+| GitHub | Source Code Repository |
 
 ---
 
-# 🏗️ Project Architecture Flow
+# 🚀 Terraform Commands
 
-```text
-                         ┌────────────────────┐
-                         │     Terraform      │
-                         │────────────────────│
-                         │ Provisions AWS EC2 │
-                         └─────────┬──────────┘
-                                   │
-                                   ▼
-                    ┌────────────────────────────┐
-                    │          Ansible           │
-                    │────────────────────────────│
-                    │ • Installs Docker          │
-                    │ • Installs Jenkins         │
-                    │ • Configures Jenkins Env   │
-                    └──────────┬─────────────────┘
-                               │
-                               ▼
-                  ┌──────────────────────────────┐
-                  │      Jenkins CI/CD Pipeline  │
-                  │──────────────────────────────│
-                  │ • Pulls code from GitHub     │
-                  │ • Builds Docker image        │
-                  │ • Runs container             │
-                  │ • Deploys application        │
-                  └───────────┬──────────────────┘
-                              │
-                              ▼
-                    ┌──────────────────────┐
-                    │        Docker        │
-                    │──────────────────────│
-                    │ Hosts containerised  │
-                    │ application          │
-                    └──────────┬───────────┘
-                               │
-                               ▼
-                 ┌────────────────────────────┐
-                 │    Streamlit Application   │
-                 │────────────────────────────│
-                 │ • Runs on Port 8501        │
-                 │ • Displays analysed        │
-                 │   student data dashboard   │
-                 └────────────────────────────┘
+## Initialize Terraform
+
+```bash
+terraform init
+```
+
+## Apply Infrastructure
+
+```bash
+terraform apply --auto-approve
+```
+
+## View Outputs
+
+```bash
+terraform output
 ```
 
 ---
 
-# 🚀 End-to-End Workflow
+# 🌐 Jenkins Access
 
 ```text
-Developer Pushes Code to GitHub
-                │
-                ▼
-Terraform Creates AWS EC2 Infrastructure
-                │
-                ▼
-Ansible Configures Server Automatically
-                │
-                ├── Install Docker
-                ├── Install Jenkins
-                └── Configure Jenkins
-                │
-                ▼
-Jenkins Pipeline Starts
-                │
-                ├── Pull Source Code
-                ├── Build Docker Image
-                ├── Run Docker Container
-                └── Deploy Application
-                │
-                ▼
-Docker Hosts Streamlit Application
-                │
-                ▼
-Users Access Dashboard on:
-http://<EC2-PUBLIC-IP>:8501
+http://<EC2-PUBLIC-IP>:8080
 ```
----
-
-# 🔥 Features
-
-- 📊 Student data analysis dashboard
-- 🐳 Dockerized Python application
-- ⚡ Automated Jenkins CI/CD pipeline
-- ☁️ Infrastructure provisioning using Terraform
-- 🔧 Automated server configuration using Ansible
-- 🚀 Continuous deployment on AWS EC2
-- 📈 Jenkins Blue Ocean visualization
-- 📦 Infrastructure as Code (IaC)
 
 ---
 
-# CI/CD Benefits Achieved
+# 🔐 Jenkins Credentials
 
-- Faster deployments
-- Infrastructure automation
-- Reduced manual configuration
-- Scalable deployment process
-- Consistent environments
-- Improved monitoring and visibility
+```text
+Username: admin
+Password: admin123
+```
 
 ---
-
-# 🎯 Learning Outcomes
-
-This project demonstrates practical knowledge of:
-
-- DevOps lifecycle
-- CI/CD implementation
-- Infrastructure as Code
-- Containerization
-- Cloud deployment
-- Automation tools integration
-
----
-
